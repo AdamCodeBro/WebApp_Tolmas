@@ -146,4 +146,15 @@ public class SchoolsController : Controller
     {
         return _context.Schools.Any(e => e.Id == id);
     }
+    public async Task<IActionResult> ExtendedDetails(int? id) {
+        if (id == null) return NotFound();
+
+        var school = await _context.Schools
+            .Include(s => s.Classrooms)
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (school == null) return NotFound();
+
+        return View(school);
+    }
 }
