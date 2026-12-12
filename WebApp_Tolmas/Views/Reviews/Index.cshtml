@@ -1,0 +1,41 @@
+﻿@model IEnumerable<WebApp_Tolmas.Models.SchoolReview>
+
+@{
+    ViewData["Title"] = "School Reviews";
+}
+
+<h2>School Reviews</h2>
+
+<!-- Display Success Message if it exists -->
+@if (TempData["Message"] != null) {
+    <div class="success-message">
+        @TempData["Message"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create">Create New Review</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.School)</th>
+            <th>@Html.DisplayNameFor(model => model.ReviewerName)</th>
+            <th>@Html.DisplayNameFor(model => model.Rating)</th>
+            <th>@Html.DisplayNameFor(model => model.VisitDate)</th>
+            <th>@Html.DisplayNameFor(model => model.WouldRecommend)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@(item.School != null ? item.School.Name : "N/A")</td>
+                <td>@Html.DisplayFor(modelItem => item.ReviewerName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Rating)</td>
+                <td>@Html.DisplayFor(modelItem => item.VisitDate)</td>
+                <td>@(item.WouldRecommend ? "Yes" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>

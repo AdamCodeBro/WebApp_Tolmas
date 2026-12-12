@@ -71,6 +71,38 @@ namespace WebApp_Tolmas.Migrations
                     b.ToTable("Schools");
                 });
 
+            modelBuilder.Entity("WebApp_Tolmas.Models.SchoolReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReviewerName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("SchoolId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("VisitDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("WouldRecommend")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolId");
+
+                    b.ToTable("SchoolReviews");
+                });
+
             modelBuilder.Entity("WebApp_Tolmas.Models.Student", b =>
                 {
                     b.Property<int>("Id")
@@ -104,6 +136,15 @@ namespace WebApp_Tolmas.Migrations
                         .HasForeignKey("SchoolId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("School");
+                });
+
+            modelBuilder.Entity("WebApp_Tolmas.Models.SchoolReview", b =>
+                {
+                    b.HasOne("WebApp_Tolmas.Models.School", "School")
+                        .WithMany()
+                        .HasForeignKey("SchoolId");
 
                     b.Navigation("School");
                 });
