@@ -1,0 +1,62 @@
+﻿@model WebApp_Tolmas.Models.School
+
+@{
+    ViewData["Title"] = "School Details & Students";
+}
+<div class="parent-card">
+    <h2>@Model.Name</h2>
+
+    <div class="parent-fields">
+        <div>
+            <span class="field-label">School ID:</span>
+            <span>@Model.Id</span>
+        </div>
+        <div>
+            <span class="field-label">Name:</span>
+            <span>@Model.Name</span>
+        </div>
+        <div>
+            <span class="field-label">City:</span>
+            <span>@Model.City</span>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom section: Related child records -->
+<div class="children-section">
+    <h3>
+        Enrolled Students
+        <span class="count-badge">@(Model.Students?.Count ?? 0)</span>
+    </h3>
+
+    @if (Model.Students != null && Model.Students.Any()) {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model.Students) {
+                    <tr>
+                        <td>@student.Id</td>
+                        <td>@student.FirstName</td>
+                        <td>@student.LastName</td>
+                        <td>
+                            <a class="btn-details" asp-controller="Students" asp-action="Details" asp-route-id="@student.Id">Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    } else {
+        <div class="empty-message">No students are currently registered for this school.</div>
+    }
+</div>
+
+<div style="margin-top: 20px;">
+    <a asp-action="Index">Back to List</a>
+</div>

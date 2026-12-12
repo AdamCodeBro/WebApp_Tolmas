@@ -1,31 +1,98 @@
-html {
-  font-size: 14px;
+
+/* 1. Top card styling (Parent record) */
+.parent-card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    .parent-card h2 {
+        margin-bottom: 15px;
+        color: #212529;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 8px;
+    }
+
+/* 2. Field layout and labels */
+.parent-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.field-label {
+    font-weight: bold;
+    color: #495057;
+    margin-right: 5px;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* 3. Bottom section and count badge */
+.children-section {
+    margin-top: 20px;
+    padding-top: 15px;
 }
 
-body {
-  margin-bottom: 60px;
+.count-badge {
+    background-color: #28a745;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.85em;
+    margin-left: 8px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* 4. Table styling */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    .data-table th {
+        background-color: #007bff;
+        color: #ffffff;
+        text-align: left;
+        padding: 12px;
+    }
+
+    .data-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .data-table tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .data-table tr:hover {
+        background-color: #e9ecef;
+    }
+
+/* 5. Details button inside table */
+.btn-details {
+    background-color: #17a2b8;
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+    .btn-details:hover {
+        background-color: #138496;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+/* 6. Empty state message */
+.empty-message {
+    color: #856404;
+    font-style: italic;
+    background-color: #fff3cd;
+    padding: 15px;
+    border-left: 4px solid #ffeeba;
+    margin-top: 15px;
 }

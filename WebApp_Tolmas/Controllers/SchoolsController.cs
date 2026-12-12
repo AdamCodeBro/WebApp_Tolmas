@@ -157,4 +157,25 @@ public class SchoolsController : Controller
 
         return View(school);
     }
+    // הפעולה החדשה שמציגה את בית הספר יחד עם כל התלמידים שלו
+    public async Task<IActionResult> SchoolStudents(int? id) {
+        if (id == null) {
+            return NotFound();
+        }
+
+        var school = await _context.Schools
+            .Include(s => s.Classrooms)
+                .ThenInclude(c => c.Students)
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (school == null) {
+            return NotFound();
+        }
+
+        school.Students = school.Classrooms
+            .SelectMany(c => c.Students)
+            .ToList();
+
+        return View(school);
+    }
 }
